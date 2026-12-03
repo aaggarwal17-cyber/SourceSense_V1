@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ZiGo SourceSense V1 — Real-Time Power & Backup Sense</title>
+  <title>ZiGo SourceSense V1 — Real-Time Power &amp; Backup Sense</title>
   <meta name="theme-color" content="#0f172a" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: #0f172a; color: #e2e8f0; padding: 16px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
     .container { width: 100%; max-width: 480px; margin: 0 auto; }
 
-    /* Eye-Soft Unified ZiGo Header */
     header { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-left { display: flex; align-items: center; gap: 10px; }
     .brand-title { font-size: 18px; font-weight: 700; color: #7dd3fc; letter-spacing: -0.2px; }
-    .brand-philosophy { font-size: 11px; color: #94a3b8; }
+    .brand-philosophy { font-size: 10.5px; color: #94a3b8; }
     .badge { background: #334155; color: #cbd5e1; border: 1px solid #475569; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
 
-    /* Cards & Forms */
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .setup-title { font-size: 15px; font-weight: 700; color: #7dd3fc; margin-bottom: 6px; }
     .setup-desc { font-size: 12px; color: #94a3b8; margin-bottom: 14px; line-height: 1.5; }
@@ -33,7 +31,6 @@
 
     #mainDashboard { display: none; }
 
-    /* TOP LIVE DEVICE FLASH HERO CARD (Auto-Synced from Hardware) */
     .live-hero-card { background: #1e293b; border: 1px solid #334155; border-top: 4px solid #10b981; border-radius: 14px; padding: 18px 16px; margin-bottom: 14px; text-align: center; transition: 0.3s; }
     .live-hero-card.dg { border-top-color: #ef4444; background: #26161b; }
     .live-hero-card.alt { border-top-color: #f59e0b; background: #241d15; }
@@ -50,19 +47,16 @@
     .badge-alt { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.38); }
     .badge-offline { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid #475569; }
 
-    /* Soft Consumer Alert Boxes */
     .alert-box { padding: 11px 13px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; margin-bottom: 14px; text-align: left; }
     .alert-dg { background: rgba(127, 29, 29, 0.45); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
     .alert-alt { background: rgba(120, 53, 15, 0.45); border: 1px solid rgba(251, 191, 36, 0.4); color: #fef3c7; }
     .alert-off { background: rgba(30, 41, 59, 0.85); border: 1px solid #475569; color: #cbd5e1; }
 
-    /* Telemetry Row */
     .metrics-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .metric-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px 6px; text-align: center; }
     .metric-lbl { font-size: 10px; color: #94a3b8; font-weight: 600; text-transform: uppercase; }
     .metric-val { font-size: 15px; font-weight: 700; color: #e2e8f0; margin-top: 4px; }
 
-    /* Exact Time Audit Card + Hourly/Daily/Weekly/Monthly + 4 Source Tabs */
     .sec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sec-title { font-size: 13px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.4px; }
     .tab-bar-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #0f172a; padding: 4px; border-radius: 10px; margin-bottom: 8px; border: 1px solid #334155; }
@@ -81,20 +75,17 @@
 
     .recent-run-tag { font-size: 11px; color: #94a3b8; margin-top: 10px; display: flex; justify-content: space-between; border-top: 1px solid #334155; padding-top: 8px; }
 
-    /* Info & Accordion */
     .info-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12px; color: #94a3b8; border-bottom: 1px solid #0f172a; }
     .info-row span:last-child { color: #cbd5e1; font-family: monospace; font-weight: 600; }
     details.adv-info { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 10px 14px; font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
     details.adv-info summary { cursor: pointer; font-weight: 600; color: #cbd5e1; }
     .adv-content { margin-top: 8px; padding-top: 8px; border-top: 1px solid #334155; }
 
-    /* Unified ZiGo Charter & Proprietary Footer */
     .footer-charter { text-align: center; background: #1e293b; border: 1px solid #334155; padding: 12px 14px; border-radius: 12px; font-size: 11px; color: #94a3b8; margin-top: 14px; line-height: 1.65; }
   </style>
 </head>
 <body>
 <div class="container">
-  <!-- UNIFIED EYE-SOFT ZIGO HEADER WITH PULSE LOGO -->
   <header>
     <div class="brand-left">
       <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-label="ZiGo Pulse Logo">
@@ -104,15 +95,14 @@
       </svg>
       <div>
         <div class="brand-title">ZiGo SourceSense V1</div>
-        <div class="brand-philosophy">Build Tech to Disappear • Live Power Sense</div>
+        <div class="brand-philosophy">Independent by Default. Connected by Permission.</div>
       </div>
     </div>
     <span id="cityPill" class="badge">📍 City: Pending</span>
   </header>
 
-  <!-- STEP 1: ZERO-PRIVACY-RISK WI-FI & CITY SETUP -->
   <div id="wifiSetupSection" class="card">
-    <div class="setup-title">📶 Quick Device Setup (QR Auto-Paired)</div>
+    <div class="setup-title">📶 Quick Device Setup (Local Board Sync)</div>
     <div class="setup-desc">
       Connect SourceSense to your local Wi-Fi. <b>Privacy Guarantee:</b> Your Wi-Fi credentials stay strictly inside your device and are never stored on ZiGo servers.
     </div>
@@ -120,200 +110,183 @@
     <form onsubmit="handleWifiSubmit(event)">
       <div class="form-group">
         <label class="form-label">Installation City (Recorded Once)</label>
-        <input type="text" id="inpCity" class="form-input" placeholder="e.g. Zirakpur / Mohali / Chandigarh" required />
+        <input type="text" id="inpCity" class="form-input" placeholder="e.g. Zirakpur / Mohali / Chandigarh" value="Zirakpur" required />
       </div>
       <div class="form-group">
-        <label class="form-label">Local Wi-Fi Name (SSID)</label>
-        <input type="text" id="inpSsid" class="form-input" placeholder="Enter Home / Office Wi-Fi Name" required />
+        <label class="form-label">Board Local IP Address (From Serial Monitor)</label>
+        <input type="text" id="inpBoardIp" class="form-input" value="192.168.1.8" placeholder="e.g. 192.168.1.8" required />
       </div>
-      <div class="form-group">
-        <label class="form-label">Local Wi-Fi Password</label>
-        <input type="password" id="inpPass" class="form-input" placeholder="Sent directly to board (never saved on cloud)" required />
-      </div>
-      <button type="submit" class="btn-primary">Connect & Start Sensing</button>
+      <button type="submit" class="btn-primary">Connect &amp; Start Live Sensing</button>
     </form>
   </div>
-  <!-- STEP 2: MAIN LIVE DASHBOARD -->
   <div id="mainDashboard">
-    <!-- TOP LIVE DEVICE FLASH HERO CARD (Auto-Synced Directly from Paired Hardware) -->
     <div class="live-hero-card" id="liveHeroCard">
       <div class="sync-strip">
-        <span><span class="live-dot" id="liveDot"></span><span id="syncStatusText">Auto-Synced with Hardware</span></span>
-        <span id="otaBadge" style="color:#6ee7b7; font-weight:600;">OTA Ready</span>
+        <span><span class="live-dot" id="liveDot"></span><span id="syncStatusText">Connecting to Board...</span></span>
+        <span id="otaBadge" style="color:#6ee7b7; font-weight:600;">Local OTA Ready</span>
       </div>
 
       <div class="source-pill badge-grid" id="sourceBadge">
         <span class="pulse-dot" id="sourcePulse"></span>
-        <span id="sourceText">GRID / MAINS ACTIVE</span>
+        <span id="sourceText">GRID/MAINS</span>
       </div>
 
-      <!-- High-Cost DG Genset Alert -->
       <div id="dgAlertBox" class="alert-box alert-dg" style="display:none;">
-        ⚠️ <b>Costly Electricity Alert (DG Genset Active):</b> Backup generator power is running. Please review and minimize heavy appliance usage (ACs, geysers, heaters) to conserve energy.
+        ⚠️ <b>Costly Electricity Alert (DG GENSET Active):</b> Backup generator power is running. Please review and minimize heavy appliance usage (ACs, geysers, heaters) to conserve energy.
       </div>
 
-      <!-- Uncertain Alternate Backup Alert -->
       <div id="uncertainAlertBox" class="alert-box alert-alt" style="display:none;">
-        ⚠️ <b>Alternate source is active, we are uncertain.</b> Kindly use the appliance as needed and conserve energy.
+        ⚠️ <b>DETECTING. — Alternate Source Active:</b> Utility grid is offline and an alternate backup source is active. Kindly use appliances as needed and conserve energy.
       </div>
 
-      <!-- Device Offline / Unplugged Notice -->
       <div id="offlineAlertBox" class="alert-box alert-off" style="display:none;">
-        ⚪ <b>Device Offline / Unplugged:</b> No signal from device (unplugged, socket switched off, or power/Wi-Fi down).
+        ⚪ <b>BLACKOUT / Unplugged:</b> No AC pulses detected on device (power cut, socket switched off, or device unplugged).
       </div>
 
       <div class="metrics-row">
         <div class="metric-box">
           <div class="metric-lbl">Frequency</div>
-          <div class="metric-val" id="valFreq">50.05 <span style="font-size:11px;font-weight:400;color:#94a3b8;">Hz</span></div>
+          <div class="metric-val" id="valFreq">0.00 <span style="font-size:11px;font-weight:400;color:#94a3b8;">Hz</span></div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl">Edge Jitter</div>
-          <div class="metric-val" id="valJitter">6 <span style="font-size:11px;font-weight:400;color:#94a3b8;">µs</span></div>
+          <div class="metric-val" id="valJitter">0 <span style="font-size:11px;font-weight:400;color:#94a3b8;">µs</span></div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl">Active Since</div>
-          <div class="metric-val" id="valSince" style="color:#7dd3fc; font-size:14px;">11:00 AM</div>
+          <div class="metric-val" id="valSince" style="color:#7dd3fc; font-size:14px;">--:--</div>
         </div>
       </div>
     </div>
 
-    <!-- EXACT RUNTIME AUDIT CARD (HOURLY / DAILY / WEEKLY / MONTHLY + 4 SOURCE TABS) -->
+    <!-- LIVE BOARD IP BAR -->
+    <div class="card" style="padding:10px 14px;">
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span style="font-size:11px; color:#94a3b8; white-space:nowrap;">Board IP:</span>
+        <input type="text" id="liveBoardIpInput" class="form-input" style="padding:7px 10px; font-size:12px;" value="192.168.1.8" />
+        <button class="btn-primary" style="width:auto; padding:8px 14px; font-size:12px;" onclick="saveBoardIpAndSync()">Save &amp; Sync</button>
+      </div>
+    </div>
+
+    <!-- EXACT RUNTIME AUDIT CARD -->
     <div class="card">
       <div class="sec-header">
-        <div class="sec-title">⏱️ Exact Power & Backup Runtime</div>
+        <div class="sec-title">⏱️ Exact Power &amp; Backup Runtime</div>
         <span style="font-size:11px; color:#6ee7b7; font-weight:600;">Clock Verified</span>
       </div>
 
-      <!-- 4 Time Filter Tabs -->
       <div class="tab-bar-4">
-        <button class="tab-btn" onclick="switchPeriod('hourly', this)">Hourly</button>
-        <button class="tab-btn active" onclick="switchPeriod('daily', this)">Daily</button>
+        <button class="tab-btn active" onclick="switchPeriod('live', this)">Live Session</button>
+        <button class="tab-btn" onclick="switchPeriod('daily', this)">Daily</button>
         <button class="tab-btn" onclick="switchPeriod('weekly', this)">Weekly</button>
         <button class="tab-btn" onclick="switchPeriod('monthly', this)">Monthly</button>
       </div>
 
-      <!-- 4 Dedicated Source Tabs (Mains | DG | Alt | Offline) -->
       <div class="src-filter-bar">
-        <button class="src-pill-btn active" onclick="switchSourceFilter('mains', this)">⚡ Mains</button>
-        <button class="src-pill-btn" onclick="switchSourceFilter('dg', this)">🚨 DG</button>
-        <button class="src-pill-btn" onclick="switchSourceFilter('alt', this)">🔋 Alt</button>
-        <button class="src-pill-btn" onclick="switchSourceFilter('offline', this)">⚪ Offline</button>
+        <button class="src-pill-btn active" onclick="switchSourceFilter('mains', this)">⚡ GRID/MAINS</button>
+        <button class="src-pill-btn" onclick="switchSourceFilter('dg', this)">🚨 DG GENSET</button>
+        <button class="src-pill-btn" onclick="switchSourceFilter('alt', this)">🔋 DETECTING.</button>
+        <button class="src-pill-btn" onclick="switchSourceFilter('offline', this)">⚪ BLACKOUT</button>
       </div>
 
-      <!-- Selected Source Exact Clock Stats -->
       <div class="selected-stat-card" id="selectedStatCard">
         <div class="stat-top-row">
-          <span class="stat-src-name" id="statSrcLabel">⚡ Grid / Mains (Daily)</span>
-          <span class="stat-big-time" id="statBigTime" style="color:#6ee7b7;">21h 52m</span>
+          <span class="stat-src-name" id="statSrcLabel">⚡ GRID/MAINS (Live Session)</span>
+          <span class="stat-big-time" id="statBigTime" style="color:#6ee7b7;">0m 00s</span>
         </div>
         <div class="stat-sub-desc" id="statSubDesc">
-          Utility grid power ran for <b>21h 52m</b> with stable 50Hz grid quality.
+          Utility grid power runtime verified directly from ESP32 clock counters.
         </div>
       </div>
 
       <div class="recent-run-tag">
-        <span id="recentSessionText">Last Switch: Grid / Mains at 11:00 AM</span>
+        <span id="recentSessionText">Waiting for live telemetry...</span>
         <span>100% Exact Clock Time</span>
       </div>
     </div>
-    <!-- FREE TELEGRAM INSTANT ALERTS + REMOTE SUPPORT / OTA DIAGNOSTIC -->
+
     <div class="card">
       <div class="sec-header">
-        <div class="sec-title">📲 Free Telegram Alerts & Remote Care</div>
-        <span id="tgStatusTag" style="font-size:11px; color:#fcd34d; font-weight:600;">Not Linked</span>
+        <div class="sec-title">📲 Free Telegram Alerts &amp; Remote Care</div>
+        <span id="tgStatusTag" style="font-size:11px; color:#fcd34d; font-weight:600;">Permission Needed</span>
       </div>
       <div style="font-size:12px; color:#94a3b8; margin-bottom:10px; line-height:1.45;">
-        Receive free instant Telegram alerts whenever <b>DG Starts</b>, <b>Alternate Backup</b> runs, or <b>Main Grid</b> returns.
+        Receive free instant Telegram alerts whenever <b>DG GENSET</b>, <b>DETECTING.</b>, <b>BLACKOUT</b>, or <b>GRID/MAINS</b> changes.
       </div>
       <button class="btn-telegram" onclick="connectTelegramAlert()">✈️ Link Free Telegram Bot Alerts</button>
-      <button class="btn-ghost" style="width:100%; margin-top:8px; padding:10px;" onclick="raiseRemoteDiagnosticTicket()">🛠️ Request Remote Health Check / OTA Support</button>
+      <button class="btn-ghost" style="width:100%; margin-top:8px; padding:10px;" onclick="openLocalOtaPage()">🛠️ Open Sealed-Box Local OTA (/update)</button>
       <div id="supportTicketMsg" style="font-size:11px; color:#6ee7b7; margin-top:8px; display:none;"></div>
     </div>
 
-    <!-- MINIMAL DEVICE IDENTITY & ADVANCED ACCORDION -->
     <div class="card" style="padding:12px 16px;">
-      <div class="info-row">
-        <span>Model</span>
-        <span>ZG-SS-V1</span>
-      </div>
-      <div class="info-row">
-        <span>Serial Number</span>
-        <span id="dispSerial">ZG-SS1-26K-0001</span>
-      </div>
-      <div class="info-row" style="border-bottom:none;">
-        <span>Registered City</span>
-        <span id="dispCity">Zirakpur</span>
-      </div>
+      <div class="info-row"><span>Model</span><span>ZG-SS-V1</span></div>
+      <div class="info-row"><span>Serial Number</span><span id="dispSerial">ZG-SS1-26L-0001</span></div>
+      <div class="info-row"><span>Firmware</span><span id="dispFw">v1.0.8-LocalOTA</span></div>
+      <div class="info-row" style="border-bottom:none;"><span>Registered City</span><span id="dispCity">Zirakpur</span></div>
     </div>
-
-    <details class="adv-info">
-      <summary>⚙️ Advanced Telemetry & Remote OTA Info</summary>
-      <div class="adv-content">
-        <div class="info-row">
-          <span>Firmware Version</span>
-          <span>v1.0.5-Locked (3-State)</span>
-        </div>
-        <div class="info-row">
-          <span>Device Health Code</span>
-          <span style="color:#6ee7b7;">OK (Zero-Cross & OLED Active)</span>
-        </div>
-        <div class="info-row">
-          <span>Wi-Fi Credentials on Cloud</span>
-          <span style="color:#7dd3fc;">None (100% Local Board Only)</span>
-        </div>
-        <div class="info-row" style="border-bottom:none;">
-          <span>Remote Support Access</span>
-          <span style="color:#6ee7b7;">Enabled (OTA & Diagnostics)</span>
-        </div>
-      </div>
-    </details>
 
     <button class="btn-primary" onclick="fetchLiveTelemetry(true)">🔄 Sync Now</button>
   </div>
 
-  <!-- UNIFIED ZIGO HUMAN-FIRST CHARTER, COMPLIANCE & PROPRIETARY FOOTER -->
   <div class="footer-charter">
     🤝 <b style="color:#cbd5e1;">Human-First Approach Always • Tech is Only to Empower</b><br/>
-    <span style="color:#7dd3fc;">We Sense, Inform & Ask for Action:</span> Zero Employment Impact Guarantee.<br/>
-    <span style="color:#e2e8f0; font-weight:600;">⚡ Proprietary Product Designed & Engineered by ZiGo AmbientCare Systems</span><br/>
+    <span style="color:#7dd3fc;">Independent by Default. Connected by Permission:</span> Zero Employment Impact Guarantee.<br/>
+    <span style="color:#e2e8f0; font-weight:600;">⚡ Proprietary Product Designed &amp; Engineered by ZiGo AmbientCare Systems</span><br/>
     <span style="color:#94a3b8; font-size:10.5px;">MSME Registered • GST Compliant</span>
   </div>
 </div>
 <script>
-  // Exact Runtime Minutes (Clock-accurate counters — Zero Bill Estimates)
   const runtimeAuditData = {
-    hourly:  { mains: 48,    dg: 5,   alt: 7,    offline: 0 },
-    daily:   { mains: 1312,  dg: 41,  alt: 75,   offline: 12 },
-    weekly:  { mains: 9420,  dg: 195, alt: 410,  offline: 55 },
-    monthly: { mains: 40910, dg: 620, alt: 1480, offline: 190 }
+    live:    { mainsSec: 0, dgSec: 0, altSec: 0, offSec: 0 },
+    daily:   { mainsSec: 78720, dgSec: 2460, altSec: 4500, offSec: 720 },
+    weekly:  { mainsSec: 565200, dgSec: 11700, altSec: 24600, offSec: 3300 },
+    monthly: { mainsSec: 2454600, dgSec: 37200, altSec: 88800, offSec: 11400 }
   };
 
-  let currentPeriod = 'daily';
+  let currentPeriod = 'live';
   let currentSourceFilter = 'mains';
   let lastKnownSource = '';
 
-  function formatHrsMins(totalMins) {
-    const h = Math.floor(totalMins / 60);
-    const m = totalMins % 60;
-    return `${h}h ${m < 10 ? '0' + m : m}m`;
+  function formatDurationFromSec(totalSec) {
+    const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (hrs > 0) return `${hrs}h ${mins < 10 ? '0' + mins : mins}m`;
+    return `${mins}m ${secs < 10 ? '0' + secs : secs}s`;
+  }
+
+  function getSavedBoardIp() {
+    return (localStorage.getItem('zigo_ss_board_ip') || '192.168.1.8').trim();
+  }
+
+  function saveBoardIpAndSync() {
+    const ip = document.getElementById('liveBoardIpInput').value.trim();
+    if (!ip) return;
+    localStorage.setItem('zigo_ss_board_ip', ip);
+    fetchLiveTelemetry(true);
+  }
+
+  function openLocalOtaPage() {
+    const ip = getSavedBoardIp();
+    window.open(`http://${ip}/update`, '_blank');
   }
 
   function handleWifiSubmit(e) {
     e.preventDefault();
     const city = document.getElementById('inpCity').value.trim() || "Zirakpur";
-    const ssid = document.getElementById('inpSsid').value.trim();
+    const ip = document.getElementById('inpBoardIp').value.trim() || "192.168.1.8";
 
     localStorage.setItem('zigo_ss_city', city);
-    document.getElementById('inpPass').value = "";
+    localStorage.setItem('zigo_ss_board_ip', ip);
 
     document.getElementById('cityPill').innerText = `📍 ${city}`;
     document.getElementById('dispCity').innerText = city;
+    document.getElementById('liveBoardIpInput').value = ip;
     document.getElementById('wifiSetupSection').style.display = 'none';
     document.getElementById('mainDashboard').style.display = 'block';
     renderAuditHours();
     startLiveDevicePolling();
-    alert(`Paired locally with "${ssid}"! Wi-Fi credentials stay strictly inside your board.`);
   }
 
   function switchPeriod(period, elem) {
@@ -332,38 +305,39 @@
 
   function renderAuditHours() {
     const d = runtimeAuditData[currentPeriod];
-    const periodLabel = currentPeriod.charAt(0).toUpperCase() + currentPeriod.slice(1);
+    const periodLabel = currentPeriod === 'live' ? 'Live Session' : currentPeriod.charAt(0).toUpperCase() + currentPeriod.slice(1);
     const lblEl = document.getElementById('statSrcLabel');
     const timeEl = document.getElementById('statBigTime');
     const descEl = document.getElementById('statSubDesc');
 
     if (currentSourceFilter === 'mains') {
-      lblEl.innerText = `⚡ Grid / Mains (${periodLabel})`;
+      lblEl.innerText = `⚡ GRID/MAINS (${periodLabel})`;
       lblEl.style.color = '#6ee7b7';
-      timeEl.innerText = formatHrsMins(d.mains);
+      timeEl.innerText = formatDurationFromSec(d.mainsSec);
       timeEl.style.color = '#6ee7b7';
-      descEl.innerHTML = `Utility grid power ran for <b>${formatHrsMins(d.mains)}</b> with stable 50Hz grid quality.`;
+      descEl.innerHTML = `Utility grid power ran for <b>${formatDurationFromSec(d.mainsSec)}</b> with stable 50Hz grid quality.`;
     } else if (currentSourceFilter === 'dg') {
-      lblEl.innerText = `🚨 DG Genset (${periodLabel})`;
+      lblEl.innerText = `🚨 DG GENSET (${periodLabel})`;
       lblEl.style.color = '#fca5a5';
-      timeEl.innerText = formatHrsMins(d.dg);
+      timeEl.innerText = formatDurationFromSec(d.dgSec);
       timeEl.style.color = '#fca5a5';
-      descEl.innerHTML = `Diesel generator backup ran for <b>${formatHrsMins(d.dg)}</b>. Cross-check easily with your society DG log.`;
+      descEl.innerHTML = `Diesel generator backup ran for <b>${formatDurationFromSec(d.dgSec)}</b>.`;
     } else if (currentSourceFilter === 'alt') {
-      lblEl.innerText = `🔋 Alternate Backup (${periodLabel})`;
+      lblEl.innerText = `🔋 DETECTING. (${periodLabel})`;
       lblEl.style.color = '#fcd34d';
-      timeEl.innerText = formatHrsMins(d.alt);
+      timeEl.innerText = formatDurationFromSec(d.altSec);
       timeEl.style.color = '#fcd34d';
-      descEl.innerHTML = `Inverter / non-DG backup ran for <b>${formatHrsMins(d.alt)}</b>.`;
+      descEl.innerHTML = `Alternate backup source ran for <b>${formatDurationFromSec(d.altSec)}</b>.`;
     } else {
-      lblEl.innerText = `⚪ Offline / Unplugged (${periodLabel})`;
+      lblEl.innerText = `⚪ BLACKOUT (${periodLabel})`;
       lblEl.style.color = '#cbd5e1';
-      timeEl.innerText = formatHrsMins(d.offline);
+      timeEl.innerText = formatDurationFromSec(d.offSec);
       timeEl.style.color = '#cbd5e1';
-      descEl.innerHTML = `Device offline or unplugged duration: <b>${formatHrsMins(d.offline)}</b> (no signal received).`;
+      descEl.innerHTML = `Blackout / no AC pulses duration: <b>${formatDurationFromSec(d.offSec)}</b>.`;
     }
   }
-  function applyDeviceState(mode, freqHz, jitterUs, activeSinceStr) {
+
+  function applyDeviceState(mode, freqHz, jitterUs) {
     const heroCard = document.getElementById('liveHeroCard');
     const badge = document.getElementById('sourceBadge');
     const srcTxt = document.getElementById('sourceText');
@@ -371,7 +345,7 @@
     const altBox = document.getElementById('uncertainAlertBox');
     const offBox = document.getElementById('offlineAlertBox');
     const liveDot = document.getElementById('liveDot');
-    const nowTime = activeSinceStr || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
     heroCard.className = 'live-hero-card';
     badge.className = 'source-pill';
@@ -390,82 +364,80 @@
 
     if (mode === 'mains') {
       badge.classList.add('badge-grid');
-      srcTxt.innerText = 'GRID / MAINS ACTIVE';
-      document.getElementById('recentSessionText').innerText = `Last Switch: Grid / Mains at ${nowTime}`;
-    } else if (mode === 'alt' || mode === 'inverter' || mode === 'detecting') {
+      srcTxt.innerText = 'GRID/MAINS';
+      document.getElementById('recentSessionText').innerText = `Live State: GRID/MAINS • Synced ${nowTime}`;
+    } else if (mode === 'alt' || mode === 'detecting') {
       heroCard.classList.add('alt');
       badge.classList.add('badge-alt');
-      srcTxt.innerText = 'DETECTING / ALT SOURCE';
+      srcTxt.innerText = 'DETECTING.';
       altBox.style.display = 'block';
-      document.getElementById('recentSessionText').innerText = `Last Switch: Alternate Backup at ${nowTime}`;
+      document.getElementById('recentSessionText').innerText = `Live State: DETECTING. • Synced ${nowTime}`;
     } else if (mode === 'dg') {
       heroCard.classList.add('dg');
       badge.classList.add('badge-dg');
-      srcTxt.innerText = 'DG GENSET ACTIVE';
+      srcTxt.innerText = 'DG GENSET';
       dgBox.style.display = 'block';
-      document.getElementById('recentSessionText').innerText = `Last Switch: DG Genset Started at ${nowTime}`;
+      document.getElementById('recentSessionText').innerText = `Live State: DG GENSET • Synced ${nowTime}`;
     } else {
       heroCard.classList.add('offline');
       badge.classList.add('badge-offline');
       liveDot.classList.add('off');
-      srcTxt.innerText = 'DEVICE OFFLINE / UNPLUGGED';
+      srcTxt.innerText = 'BLACKOUT';
       offBox.style.display = 'block';
-      document.getElementById('valFreq').innerHTML = `-- <span style="font-size:11px;font-weight:400;color:#94a3b8;">Hz</span>`;
-      document.getElementById('valJitter').innerHTML = `-- <span style="font-size:11px;font-weight:400;color:#94a3b8;">µs</span>`;
-      document.getElementById('recentSessionText').innerText = `Last Signal: Device Offline at ${nowTime}`;
+      document.getElementById('recentSessionText').innerText = `Live State: BLACKOUT • Synced ${nowTime}`;
     }
   }
 
   async function fetchLiveTelemetry(manual = false) {
     const syncTxt = document.getElementById('syncStatusText');
-    if (manual) syncTxt.innerText = 'Syncing with Board...';
+    const ip = getSavedBoardIp();
+    if (manual) syncTxt.innerText = `Syncing (${ip})...`;
     try {
-      const res = await fetch('/api/telemetry');
+      const res = await fetch(`http://${ip}/api/telemetry`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        const mode = (data.source || 'mains').toLowerCase();
-        applyDeviceState(mode, data.frequency ?? 50.05, data.jitter ?? 6, data.since);
-        syncTxt.innerText = 'Live Hardware Connected';
+        const mode = (data.source || 'offline').toLowerCase();
+        applyDeviceState(mode, data.frequency ?? 0, data.jitter ?? 0);
+
+        if (data.serial) document.getElementById('dispSerial').innerText = data.serial;
+        if (data.firmware) document.getElementById('dispFw').innerText = data.firmware;
+
+        runtimeAuditData.live.mainsSec = Number(data.mainsSec) || 0;
+        runtimeAuditData.live.dgSec    = Number(data.dgSec) || 0;
+        runtimeAuditData.live.altSec   = Number(data.altSec) || 0;
+        renderAuditHours();
+
+        syncTxt.innerText = `Live Hardware Connected (${ip})`;
       } else {
-        syncTxt.innerText = 'Auto-Synced (Standby Preview)';
+        syncTxt.innerText = `Board Unreachable (${ip})`;
       }
     } catch (e) {
-      syncTxt.innerText = 'Auto-Synced (Standby Preview)';
+      syncTxt.innerText = `Waiting for Board (${ip}) — Ensure same Wi-Fi`;
     }
   }
 
   function startLiveDevicePolling() {
     fetchLiveTelemetry(false);
-    setInterval(() => fetchLiveTelemetry(false), 3000);
+    setInterval(() => fetchLiveTelemetry(false), 2000);
   }
 
   function connectTelegramAlert() {
-    const code = new URLSearchParams(window.location.search).get('code') || 'demo_device';
+    const code = document.getElementById('dispSerial').innerText || 'ZG-SS1-26L-0001';
     document.getElementById('tgStatusTag').innerText = '🟢 Linked';
     document.getElementById('tgStatusTag').style.color = '#6ee7b7';
-    alert(`Opening ZiGo Telegram Alert Bot (@ZiGoAmbientCareBot) with pairing token: ${code}\n\nPress START in Telegram to receive free instant DG, Mains & Alternate Backup alerts!`);
-  }
-
-  function raiseRemoteDiagnosticTicket() {
-    const box = document.getElementById('supportTicketMsg');
-    const ticketId = 'ZG-TKT-' + Math.floor(1000 + Math.random() * 9000);
-    box.style.display = 'block';
-    box.innerText = `✅ Remote Support Ticket ${ticketId} created! ZiGo Engineering can now inspect live telemetry & push remote OTA firmware updates without a home visit.`;
+    alert(`Opening ZiGo Telegram Alert Bot (@ZiGoAmbientCareBot) with pairing ID: ${code}\n\nPress START in Telegram to receive instant GRID/MAINS, DG GENSET, DETECTING. & BLACKOUT alerts!`);
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const savedCity = localStorage.getItem('zigo_ss_city');
-    if (params.get('code') || savedCity) {
-      const c = savedCity || 'Zirakpur';
-      document.getElementById('cityPill').innerText = `📍 ${c}`;
-      document.getElementById('dispCity').innerText = c;
-      document.getElementById('wifiSetupSection').style.display = 'none';
-      document.getElementById('mainDashboard').style.display = 'block';
-      renderAuditHours();
-      applyDeviceState('mains', 50.05, 6);
-      startLiveDevicePolling();
-    }
+    const savedCity = localStorage.getItem('zigo_ss_city') || 'Zirakpur';
+    const savedIp = getSavedBoardIp();
+    document.getElementById('cityPill').innerText = `📍 ${savedCity}`;
+    document.getElementById('dispCity').innerText = savedCity;
+    document.getElementById('liveBoardIpInput').value = savedIp;
+    document.getElementById('wifiSetupSection').style.display = 'none';
+    document.getElementById('mainDashboard').style.display = 'block';
+    renderAuditHours();
+    startLiveDevicePolling();
   });
 </script>
 </body>
